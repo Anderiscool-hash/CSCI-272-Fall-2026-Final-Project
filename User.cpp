@@ -1,0 +1,62 @@
+#include <iostream>
+#include <string>
+#include "User.h"
+
+using namespace std;
+
+//regular default constructor
+User::User(){
+    int id = 0;
+    string name = " ";
+    string email = " ";
+}
+
+//paratmeterized constructor
+User::User(int id, const string& name, const string& email) {
+    id = id;
+    name = name;
+    email = email;
+}
+
+//getters for our protected ints and strings
+int User::getId() const{
+    return id;
+}
+
+string User::getName() const{
+    return name;
+}
+
+string User::getEmail() const{
+    return email;
+}
+
+//using setters to change old names or emails. Using the if statments, if newName
+//does not show up with an empty selection then that means the user has change
+//their Name or Email
+void User::setName(const string& newName) {
+    if(!newName.empty()) {
+        name = newName;
+    }
+}
+
+void User::setEmail(const string& newEmail) {
+    if(!newEmail.empty()) {
+        email = newEmail;
+    }
+}
+
+//overload == operators, which will compare if the user matches with the correct
+//ID assign to the user
+bool User::operator==(const User& other) const {
+    return this->id == other.id
+}
+
+//When assigning our friendship function, it makes our printing out faster. We use
+//the '<<' for printing out and connecting ostream and User. 'os' is a differnt
+//saying for 'cout'.
+ostream& operator<<(ostream& os, const User& user) {
+    os << "[" << user.getRole() << "] ID: " << user.id << " | Name: "
+       << user.name << " | Email: " << user.email;
+    return os;
+}
