@@ -18,7 +18,6 @@ class User{
         
         User(int id, const string& name, const string& email);
         
-        ~User();
         
         //using getters because id,name,and email are protected
         int getID() const;
