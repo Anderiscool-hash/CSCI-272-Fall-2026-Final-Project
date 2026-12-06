@@ -16,7 +16,7 @@ class User{
         //Make constructors
         User();
         
-        User(int id, const string& name, const string email);
+        User(int id, const string& name, const string& email);
         
         ~User();
         
