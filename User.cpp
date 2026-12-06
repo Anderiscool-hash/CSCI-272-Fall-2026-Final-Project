@@ -13,13 +13,13 @@ User::User(){
 
 //paratmeterized constructor
 User::User(int id, const string& name, const string& email) {
-    id = id;
-    name = name;
-    email = email;
+    this->id = id;
+    this->name = name;
+    this->email = email;
 }
 
 //getters for our protected ints and strings
-int User::getId() const{
+int User::getID() const{
     return id;
 }
 
@@ -49,7 +49,7 @@ void User::setEmail(const string& newEmail) {
 //overload == operators, which will compare if the user matches with the correct
 //ID assign to the user
 bool User::operator==(const User& other) const {
-    return this->id == other.id
+    return this->id == other.id;
 }
 
 //When assigning our friendship function, it makes our printing out faster. We use
