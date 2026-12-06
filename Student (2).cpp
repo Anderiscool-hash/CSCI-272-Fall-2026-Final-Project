@@ -26,13 +26,13 @@ double Student::getGpa() const {
 }
 
 //setters
-void Student::setMajor(const string% newMajor) {
+void Student::setMajor(const string& newMajor) {
     if(!newMajor.empty()){
         major = newMajor;
     }
 }
 
-void Student::setgpa(const double newGpa) {
+void Student::setGpa(const double newGpa) {
     if(newGpa >= 0.0 && newGpa <= 4.0){
         gpa = newGpa;
     }
