@@ -5,18 +5,12 @@
 using namespace std;
 
 //regular default constructor
-User::User(){
-    int id = 0;
-    string name = " ";
-    string email = " ";
-}
+User::User() : id(0), name(), email() {}
 
-//paratmeterized constructor
-User::User(int id, const string& name, const string& email) {
-    this->id = id;
-    this->name = name;
-    this->email = email;
-}
+User::User(int id, const string& name, const string& email)
+    : id(id), name(name), email(email) {}
+
+User::~User() = default;
 
 //getters for our protected ints and strings
 int User::getID() const{

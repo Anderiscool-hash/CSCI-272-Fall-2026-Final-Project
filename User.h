@@ -17,6 +17,7 @@ class User{
         User();
         
         User(int id, const string& name, const string& email);
+        virtual ~User();
         
         
         //using getters because id,name,and email are protected
