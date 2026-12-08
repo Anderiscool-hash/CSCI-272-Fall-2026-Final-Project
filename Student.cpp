@@ -1,12 +1,10 @@
 #include <iostream>
 #include <string>
-//  stringstream for CSV text.
 #include <sstream>
 #include "Student.h"
 
 using namespace std;
 
-// constructor - calls default constructor 
 // initializing Student fields.
 Student::Student() : User() {
     // Default  declared field.
@@ -15,9 +13,7 @@ Student::Student() : User() {
     gpa = 0.0;
 }
 
-//parameterized constructor - id, name and email are passed up to User,
 //major and gpa are saved here in Student
-// the initializer list calls User
 Student::Student(int id, const string& name, const string& email,
                  const string& major, double gpa) : User(id, name, email) {
     // Stores major 
