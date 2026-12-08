@@ -10,7 +10,6 @@ This file demonstrates:
 #include <iostream>
 #include <string>
 #include <sstream>
-// Provides ifstream for reading files and ofstream for writing files.
 #include <fstream>
 #include <vector>
 #include "UserManager.h"
@@ -18,7 +17,6 @@ This file demonstrates:
 using namespace std;
 
 // The initializer list sets the member from the parameter.
-// Initializer list sets the member filename before the constructor body.
 UserManager::UserManager(const string& fileName) : fileName(fileName) {
     // On the first run the file does not exist yet. We catch the error and start with an empty list instead of stopping.
     try {
@@ -63,11 +61,8 @@ void UserManager::addUser(User* newUser) {
 void UserManager::removeUser(int id){
     for (size_t i = 0; i < users.size(); i++) {
         if (users[i]->getID() == id){
-            // Step 1: Free the object.
             // Frees the dynamically allocated object; virtual destructor selects the correct derived destructor.
             delete users[i];
-
-            // Step 2: Remove the pointer from the vector.
             // Removes the pointer slot and shifts later vector elements left.
             users.erase(users.begin() + i);
             return;
@@ -80,12 +75,10 @@ void UserManager::removeUser(int id){
 
 User* UserManager::searchById(int id) const{
     // Use the template function from UserManager.h.
-    // Compiler infers T as User and searches the vector.
     User* found = findById(users, id);
 
     // Checks the not-found signal from the template.
     if (found == nullptr) {
-        // Transfers control to the appropriate catch block if no match was found.
         throw UserNotFoundException(id);
     }
     // Returns the existing object address, not a new copy.
@@ -110,14 +103,12 @@ void UserManager::displayAll() const {
 }
 
 User* UserManager::createUserFromCSV(const string& line) const {
-    // Convert one file line into a stream.
     // Makes one CSV text line readable field by field.
     istringstream record(line);
     // Stores six fields as text before numeric conversion.
     string role, idText, name, email, major, gpaText;
 
-    // The third argument tells getline() where the current field ends.
-    // Reads up to the next comma; subsequent calls continue from that position.
+    // argument tells getline() where the current field ends.
     getline(record, role, ',');
     getline(record, idText, ',');
     getline(record, name, ',');
@@ -125,7 +116,6 @@ User* UserManager::createUserFromCSV(const string& line) const {
     getline(record, major, ',');
     getline(record, gpaText, ',');
 
-    // Parse the numbers with separate istringstreams.
     // Converts the ID field from text to an integer using extraction below.
     istringstream idStream(idText);
     // Converts the GPA field from text to a double using extraction below.
@@ -133,13 +123,13 @@ User* UserManager::createUserFromCSV(const string& line) const {
     int id;
     double gpa;
 
-    // Rejects fields where either numeric extraction fails; this does not check trailing text or GPA range.
+    // Rejects fields where extraction fails; this does not check trailing text or GPA range.
     if (!(idStream >> id) || !(gpaStream >> gpa)) {
         throw invalid_argument("Bad ID or GPA in record.");
     }
 
-    // The role decides which derived class to create. When teammates add Admin or Instructor, add an else if here.
-    // Only Student records are supported by the current loader.
+   
+    // Only Student records are supported by the  loader.
     if (role == "Student") {
         // Allocates an object on the heap and returns its address as User*.
         return new Student(id, name, email, major, gpa);
@@ -232,10 +222,10 @@ void UserManager::updateMenu(){
     cout << "Current: " << *user << endl;
 
     string newName, newEmail;
-    cout << "New name    : ";      // left black to keep
+    cout << "New name    : ";      
     getline(cin, newName);
 
-    cout << "New email    : ";     // left blank to keep
+    cout << "New email    : ";    
     getline(cin, newEmail);
 
     // The setters in User.cpp ignore empty strings.
