@@ -1,15 +1,15 @@
 #include <iostream>
 #include <string>
-// Provides stringstream for building CSV text.
+//  stringstream for CSV text.
 #include <sstream>
 #include "Student.h"
 
 using namespace std;
 
-//default constructor - calls the User default constructor first
-// Calls the base constructor before initializing Student fields.
+// constructor - calls default constructor 
+// initializing Student fields.
 Student::Student() : User() {
-    // Default major for a student with no declared field.
+    // Default  declared field.
     major = "Undeclared";
     // Default GPA.
     gpa = 0.0;
@@ -17,16 +17,16 @@ Student::Student() : User() {
 
 //parameterized constructor - id, name and email are passed up to User,
 //major and gpa are saved here in Student
-// The initializer list calls User(id, name, email) before the body runs.
+// the initializer list calls User
 Student::Student(int id, const string& name, const string& email,
                  const string& major, double gpa) : User(id, name, email) {
-    // Stores the supplied major in the current student.
+    // Stores major 
     this->major = major;
-    // Stores the supplied GPA; this constructor itself does not validate the range.
+    // Stores  GPA
     this->gpa = gpa;
 }
 
-//getters
+
 // Returns the current major.
 string Student::getMajor() const {
     return major;
@@ -37,17 +37,16 @@ double Student::getGpa() const {
     return gpa;
 }
 
-//setters - same idea as User: an empty major is ignored,
-//and the gpa must stay between 0.0 and 4.0
+//an empty major is ignored,
 void Student::setMajor(const string& newMajor) {
-    // Prevents blank input from replacing the major.
+    // Prevents blank from replacing the major.
     if (!newMajor.empty()) {
         major = newMajor;
     }
 }
 
 void Student::setGpa(const double newGpa) {
-    // Both comparisons must be true because && means AND.
+    // Both comparisons must be true because AND.
     if (newGpa >= 0.0 && newGpa <= 4.0) {
         gpa = newGpa;
     }
@@ -63,14 +62,14 @@ string Student::checkAcademicStanding() const {
     else if (gpa >= 2.0) {
         return "Average (Good Standing)";
     }
-    // All GPAs below 2.0 reach this branch.
+    // All GPAs below 2.0 
     else {
         return "Low Average (Academic Probation)";
     }
 }
 
-//clarence - students have the lowest level, so they can only do a few things
-// Displays stated permissions only; no authentication or access checks are performed here.
+
+// Displays 
 void Student::viewClarence() const {
     cout << "Clarence Level: 1 (Student - lowest)" << endl;
     cout << "  - View own profile and grades" << endl;
@@ -78,11 +77,11 @@ void Student::viewClarence() const {
     cout << "  - Cannot edit other users or system records" << endl;
 }
 
-//override of the User virtual - prints everything, including student fields
+//override  User virtual - prints everything, including student fields
 void Student::displayInfo() const {
-    // Dereferences this to pass the current object to the overloaded output operator.
+    // 
     cout << *this << endl;   //uses the overloaded << from User.cpp
-    // Adds the student-specific fields and computed standing.
+    // Adds the student-specific fields and  standing.
     cout << "  Major: " << major << " | GPA: " << gpa
          << " | Standing: " << checkAcademicStanding() << endl;
 }
@@ -97,9 +96,9 @@ string Student::getRole() const {
 //stringstream builds the line. Format:
 //Student,ID,Name,Email,Major,GPA
 string Student::toCSV() const {
-    // Creates an in-memory stream rather than writing directly to a file.
+    // Creates an in memory stream rather than writing directly to a file.
     stringstream ss;
-    // Builds six comma-separated fields in the order the loader expects.
+    //  six comma separated fields in the order the loader expects.
     ss << getRole() << "," << id << "," << name << "," << email << ","
        << major << "," << gpa;
     // Extracts the completed stream contents as a string.
